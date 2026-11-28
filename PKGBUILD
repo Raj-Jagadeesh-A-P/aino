@@ -18,8 +18,7 @@ optdepends=(
   'typst: default PDF engine for pandoc'
 )
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-# TODO: replace with the real release tarball hash (`makepkg -g`) before AUR submission.
-sha256sums=('REPLACE_WITH_RELEASE_TARBALL_SHA256')
+sha256sums=('af2c410c23bc554de7ff82c1af3a8b9913d8ebf57d5e3ff40614f885f0ce3ec3')
 
 package() {
   cd "$srcdir/aino-$pkgver"

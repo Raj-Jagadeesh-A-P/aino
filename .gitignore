@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 *.tar.gz
 *.pkg.tar.zst
+src/
+pkg/
