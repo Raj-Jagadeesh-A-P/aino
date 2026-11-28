@@ -1,0 +1,150 @@
+.TH AINO 1 "November 2026" "aino 0.1.0" "User Commands"
+.SH NAME
+aino \- offline all-in-one CLI converter for PDF, images, documents and OCR
+.SH SYNOPSIS
+.B aino
+.I operation
+.RI [ inputs ...]
+.RB [ -o\ PATH ]
+.RI [ flags ]
+.br
+.B aino
+.B \-\-list
+.br
+.B aino
+.B \-\-version
+.SH DESCRIPTION
+.B aino
+is a thin, predictable frontend over mature locally installed conversion
+engines. It never uploads files and implements no conversion algorithms of
+its own. The command grammar is always
+.BI "aino <from>2<to> <input> -o <output>".
+.PP
+Outputs are never overwritten unless
+.B \-\-force
+is given. Parent directories are created automatically. Use
+.B \-\-dry-run
+to print the exact engine commands without executing them.
+.SH OPERATIONS
+.TP
+.B pdf2png
+Render PDF pages as PNG. Options: \-\-dpi, \-\-page.
+.TP
+.B pdf2jpg
+Render PDF pages as JPEG. Options: \-\-dpi, \-\-quality, \-\-page.
+.TP
+.B png2pdf, jpg2pdf
+Combine images (files, directories or shell globs) into one PDF using img2pdf
+with a magick fallback. Options: \-\-order, \-\-recursive, \-\-pagesize.
+.TP
+.B pdf2txt
+Extract text; \-\-layout preserves the physical page layout.
+.TP
+.B pdfinfo
+Print PDF metadata and page count to stdout. Takes no \fB-o\fR.
+.TP
+.B pdfmerge
+Concatenate two or more PDFs.
+.TP
+.B pdfsplit
+Split into single pages or groups. Options: \-\-pages, \-\-every.
+.TP
+.B pdfrotate
+Rotate all pages: \fBaino pdfrotate in.pdf 90 -o out.pdf\fR.
+.TP
+.B pdfcompress
+Ghostscript preset: \-\-level screen|ebook|printer|prepress.
+.TP
+.B pdf2svg
+Convert one PDF page to SVG; \-\-page selects the page.
+.TP
+.B pdf2pdfa
+Convert to archival PDF/A-2.
+.TP
+.B office2pdf
+Convert docx/xlsx/pptx/odt and friends with LibreOffice headless. Use a
+directory output for several files.
+.TP
+.B pdf2docx
+Convert PDF to DOCX using python-pdf2docx, LibreOffice Draw, or a
+pdftotext + pandoc plain-text fallback. Use \-\-engine to force one.
+The conversion is inherently lossy: complex layouts, scans and embedded
+fonts will not survive intact. No Linux engine matches Acrobat exactly.
+.TP
+.B ocr
+OCR an image or PDF into a searchable PDF. Uses ocrmypdf when available,
+otherwise rasterizes with pdftoppm and runs tesseract per page. Options:
+\-\-lang, \-\-dpi, \-\-engine.
+.TP
+.B md2pdf, html2pdf, txt2pdf
+Render text documents with pandoc. Option: \-\-pdf-engine (default typst).
+.SH GLOBAL OPTIONS
+.TP
+.BR \-o ", " \-\-out " " PATH
+Output path. A trailing slash or an existing directory means directory
+output; otherwise the value is used as the exact output file path.
+.TP
+.B \-\-force
+Allow overwriting existing outputs.
+.TP
+.B \-\-dry-run
+Print engine commands without running them. Missing optional engines do not
+cause an error in this mode.
+.TP
+.BR \-v ", " \-\-verbose
+Print engine commands and their stdout/stderr.
+.TP
+.B \-\-version
+Print version and license.
+.TP
+.B \-\-list
+List operations, required engines and whether each is installed.
+.TP
+.BR \-h ", " \-\-help
+Show the full help text.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Invalid usage or input, or an existing output without \-\-force.
+.TP
+.B 2
+A required optional engine is not installed.
+.TP
+.B 3
+An engine command failed.
+.SH EXAMPLES
+.PP
+.nf
+aino pdf2png report.pdf -o scans/ --dpi 200 --page 1
+aino jpg2pdf photo1.jpg photo2.jpg -o photos.pdf
+aino pdfmerge a.pdf b.pdf -o merged.pdf
+aino pdfsplit report.pdf -o pages/ --pages 1-5
+aino pdfrotate report.pdf 90 -o rotated.pdf
+aino pdfcompress big.pdf -o small.pdf --level ebook
+aino office2pdf contract.docx -o out/
+aino pdf2docx contract.pdf -o contract.docx
+aino ocr scan.pdf -o searchable.pdf --lang eng
+aino md2pdf notes.md -o notes.pdf --pdf-engine typst
+.fi
+.SH FILES
+.TP
+.I /usr/bin/aino
+Launcher.
+.TP
+.I /usr/lib/aino
+Python package with operation builders.
+.SH SEE ALSO
+.BR pdftoppm (1),
+.BR pdftotext (1),
+.BR qpdf (1),
+.BR gs (1),
+.BR soffice (1),
+.BR tesseract (1),
+.BR pandoc (1)
+.SH AUTHORS
+Raj-Jagadeesh-A-P <rajjagadeesh2006@gmail.com>
+.SH LICENSE
+GPL-3.0-or-later.
