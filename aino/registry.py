@@ -9,7 +9,6 @@ duplicated elsewhere.
 from __future__ import annotations
 
 import argparse
-import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -86,9 +85,14 @@ def prefer(ctx: Context, names: Sequence[str]) -> str:
 
 
 def py_module(ctx: Context, module: str) -> tuple[str, ...]:
-    """Return ``python -m <module>`` invocation, checking availability."""
-    python = "python3" if ctx.dry_run else engines.require_module(module)
-    return python, "-m", module
+    """Return the invocation prefix for a Python module engine.
+
+    The real command may be a standalone CLI or an interpreter-specific
+    ``python -m`` call; dry runs use a stable placeholder instead.
+    """
+    if ctx.dry_run:
+        return "python3", "-m", module
+    return engines.require_module(module)
 
 
 def find(name: str) -> Operation | None:

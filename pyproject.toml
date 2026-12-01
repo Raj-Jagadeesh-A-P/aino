@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aino-cli"
+dynamic = ["version"]
+description = "Offline all-in-one CLI converter for PDF, images, documents and OCR"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+  { name = "Raj-Jagadeesh-A-P", email = "rajjagadeesh2006@gmail.com" },
+]
+keywords = ["pdf", "converter", "offline", "ocr", "cli", "libreoffice"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+aino = "aino.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Raj-Jagadeesh-A-P/aino"
+Repository = "https://github.com/Raj-Jagadeesh-A-P/aino"
+Issues = "https://github.com/Raj-Jagadeesh-A-P/aino/issues"
+Changelog = "https://github.com/Raj-Jagadeesh-A-P/aino/releases"
+
+[tool.hatch.version]
+path = "aino/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aino"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "aino",
+  "tests",
+  "README.md",
+  "LICENSE",
+  "man",
+  "completions",
+  "scripts",
+  "aino.py",
+]

@@ -5,3 +5,5 @@ __pycache__/
 *.pkg.tar.zst
 src/
 pkg/
+PKGBUILD
+.SRCINFO
